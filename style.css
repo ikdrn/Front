@@ -1,0 +1,408 @@
+/* ============================================================
+   style.css - セマンティックHTML学習用 共通スタイルシート
+   ============================================================
+   このCSSは index_bad.html と index_good.html の両方で
+   読み込まれます。見た目はまったく同じになるように設計されて
+   いますが、HTMLの中身（タグ構造）は大きく異なります。
+
+   「見た目が同じでも、HTMLの意味構造が違えば
+    アクセシビリティやSEOに大きな差が出る」
+   ということを体感するための教材です。
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   リセット & ベース設定
+   - ブラウザごとのデフォルトスタイルの差異を吸収します
+   - box-sizing: border-box で余白計算を直感的にします
+   ----------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;           /* 1rem = 16px をベースにします */
+  scroll-behavior: smooth;   /* ページ内リンクを滑らかに */
+}
+
+body {
+  font-family:
+    "Hiragino Kaku Gothic ProN",  /* macOS 日本語 */
+    "Noto Sans JP",               /* Google Fonts 日本語 */
+    "Meiryo",                     /* Windows 日本語 */
+    sans-serif;
+  line-height: 1.8;              /* 行間を広めにして読みやすく */
+  color: #333;                   /* テキストカラー: ダークグレー */
+  background-color: #f5f5f5;     /* 背景: ライトグレー */
+}
+
+/* -----------------------------------------------------------
+   リンクの基本スタイル
+   ----------------------------------------------------------- */
+a {
+  color: #2563eb;               /* 青色リンク */
+  text-decoration: none;        /* 下線を消す */
+  transition: color 0.2s ease;  /* ホバー時の色変化を滑らかに */
+}
+
+a:hover {
+  color: #1d4ed8;               /* ホバー時に少し濃く */
+  text-decoration: underline;   /* ホバー時に下線 */
+}
+
+/* -----------------------------------------------------------
+   画像の基本設定
+   ----------------------------------------------------------- */
+img {
+  max-width: 100%;    /* 親要素からはみ出さない */
+  height: auto;       /* アスペクト比を維持 */
+  display: block;     /* inline の隙間を除去 */
+}
+
+/* ============================================================
+   ヘッダー (.site-header)
+   - サイト最上部のロゴ・タイトル領域
+   ============================================================ */
+.site-header {
+  background-color: #1e293b;     /* ダークネイビー */
+  color: #ffffff;                /* 白文字 */
+  padding: 1.5rem 2rem;         /* 上下1.5rem 左右2rem */
+  display: flex;                 /* ロゴとタイトルを横並び */
+  align-items: center;           /* 縦方向中央揃え */
+  gap: 1rem;                    /* 要素間の余白 */
+}
+
+/* ロゴ画像 */
+.site-header .logo {
+  width: 48px;
+  height: 48px;
+  background-color: #3b82f6;    /* 青い正方形（ロゴの代替） */
+  border-radius: 8px;           /* 角を丸める */
+  flex-shrink: 0;               /* 縮小させない */
+}
+
+/* サイトタイトル */
+.site-header .site-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* サイトのキャッチフレーズ */
+.site-header .site-description {
+  font-size: 0.85rem;
+  color: #94a3b8;               /* 薄めのグレー */
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   ナビゲーション (.site-nav)
+   - グローバルナビゲーションメニュー
+   ============================================================ */
+.site-nav {
+  background-color: #334155;     /* ヘッダーより少し明るいネイビー */
+  padding: 0 2rem;
+}
+
+.site-nav .nav-list {
+  display: flex;                 /* メニューを横並び */
+  list-style: none;              /* リストマーカーを消す */
+  gap: 0;                       /* 余白はパディングで調整 */
+}
+
+.site-nav .nav-list .nav-item {
+  display: block;
+}
+
+.site-nav .nav-list .nav-item a,
+.site-nav .nav-list .nav-item span {
+  display: block;
+  color: #e2e8f0;               /* 明るいグレー */
+  padding: 0.8rem 1.2rem;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.site-nav .nav-list .nav-item a:hover,
+.site-nav .nav-list .nav-item span:hover {
+  background-color: #475569;    /* ホバー時に背景を明るく */
+  text-decoration: none;
+}
+
+/* ============================================================
+   ページ全体のレイアウト (.page-wrapper)
+   - メインコンテンツとサイドバーの2カラムレイアウト
+   ============================================================ */
+.page-wrapper {
+  max-width: 1200px;            /* 最大幅 1200px */
+  margin: 2rem auto;            /* 上下2rem、左右自動中央 */
+  padding: 0 1rem;
+  display: grid;
+  /* メインコンテンツ 3 : サイドバー 1 の比率 */
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;                    /* カラム間の余白 */
+}
+
+/* ============================================================
+   メインコンテンツ (.main-content)
+   ============================================================ */
+.main-content {
+  min-width: 0;                 /* grid内でのオーバーフロー防止 */
+}
+
+/* -----------------------------------------------------------
+   記事カード (.article-card)
+   - ブログ記事のような1つのコンテンツブロック
+   ----------------------------------------------------------- */
+.article-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;              /* 角丸内の画像をクリッピング */
+  margin-bottom: 2rem;
+}
+
+/* 記事のサムネイル画像 */
+.article-card .article-thumbnail {
+  width: 100%;
+  height: 240px;
+  background-color: #dbeafe;    /* 薄い青（画像の代替） */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* 記事の本文エリア */
+.article-card .article-body {
+  padding: 1.5rem;
+}
+
+/* 記事タイトル */
+.article-card .article-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+/* 記事のメタ情報（日付、著者など） */
+.article-card .article-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+/* 記事本文のパラグラフ */
+.article-card .article-text {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #475569;
+  margin-bottom: 1rem;
+}
+
+/* -----------------------------------------------------------
+   セクション (.content-section)
+   - 補足情報や関連コンテンツのブロック
+   ----------------------------------------------------------- */
+.content-section {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.content-section .section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e2e8f0;  /* タイトル下に線 */
+}
+
+.content-section .section-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #475569;
+}
+
+/* セクション内のリスト */
+.content-section .section-list {
+  list-style: none;
+  padding: 0;
+}
+
+.content-section .section-list .section-list-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.content-section .section-list .section-list-item:last-child {
+  border-bottom: none;
+}
+
+/* ============================================================
+   サイドバー (.sidebar)
+   ============================================================ */
+.sidebar {
+  min-width: 0;
+}
+
+/* -----------------------------------------------------------
+   サイドバーウィジェット (.sidebar-widget)
+   - サイドバー内の個別ブロック
+   ----------------------------------------------------------- */
+.sidebar-widget {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-widget .widget-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #3b82f6;  /* 青い下線 */
+}
+
+/* プロフィールウィジェット */
+.sidebar-widget .profile-icon {
+  width: 64px;
+  height: 64px;
+  background-color: #e0e7ff;    /* 薄い紫（アイコン代替） */
+  border-radius: 50%;           /* 丸型 */
+  margin: 0 auto 0.8rem;       /* 中央揃え */
+}
+
+.sidebar-widget .profile-name {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #1e293b;
+  margin-bottom: 0.4rem;
+}
+
+.sidebar-widget .profile-bio {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* リンクリスト */
+.sidebar-widget .link-list {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-widget .link-list .link-item {
+  display: block;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+}
+
+.sidebar-widget .link-list .link-item:last-child {
+  border-bottom: none;
+}
+
+/* ============================================================
+   フッター (.site-footer)
+   ============================================================ */
+.site-footer {
+  background-color: #1e293b;    /* ヘッダーと同じダークネイビー */
+  color: #94a3b8;               /* 薄めのグレー文字 */
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.site-footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;  /* 左右に配置 */
+  align-items: flex-start;
+  flex-wrap: wrap;                 /* 画面が狭い時に折り返し */
+  gap: 2rem;
+}
+
+/* フッター内のセクション */
+.site-footer .footer-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.site-footer .footer-section .footer-heading {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 0.8rem;
+}
+
+.site-footer .footer-section .footer-list {
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer .footer-section .footer-list .footer-list-item {
+  margin-bottom: 0.4rem;
+}
+
+.site-footer .footer-section .footer-list .footer-list-item a,
+.site-footer .footer-section .footer-list .footer-list-item span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.site-footer .footer-section .footer-list .footer-list-item a:hover,
+.site-footer .footer-section .footer-list .footer-list-item span:hover {
+  color: #e2e8f0;
+}
+
+/* コピーライト */
+.site-footer .copyright {
+  text-align: center;
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #334155;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* ============================================================
+   レスポンシブ対応
+   - 768px以下でシングルカラムに切り替え
+   ============================================================ */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;     /* ロゴとタイトルを縦並び */
+    text-align: center;
+  }
+
+  .site-nav .nav-list {
+    flex-direction: column;     /* メニューを縦並び */
+  }
+
+  .page-wrapper {
+    grid-template-columns: 1fr; /* 1カラムに */
+  }
+
+  .site-footer .footer-inner {
+    flex-direction: column;     /* フッターも縦並び */
+  }
+}

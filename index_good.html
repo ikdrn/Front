@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セマンティックHTML学習 - 良い例（正しいタグ選択）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    ============================================================
+    index_good.html - 良い例（セマンティックなHTML）
+    ============================================================
+
+    このファイルは「正しい書き方」の見本です。
+
+    【ポイント】
+    ・適切なHTMLタグを使い、コンテンツに「意味」を持たせている
+    ・見た目は index_bad.html と完全に同じ
+    ・スクリーンリーダーがページ構造を正しく認識できる
+    ・検索エンジンがコンテンツの重要度を把握しやすい
+    ・開発者がコードを読んだときに構造がすぐわかる
+
+    【学習ポイント】
+    index_bad.html と見比べて、<div> が何のタグに置き換わっているか
+    確認してみてください。同じクラス名がついているため、
+    CSSは変更なしで同じ見た目になります。
+    ============================================================
+  -->
+
+  <!-- ============================================================
+       <header> - ヘッダー領域
+       ページやセクションの導入部を表すタグです。
+       通常はロゴ、サイト名、検索フォームなどを含みます。
+       ============================================================ -->
+  <header class="site-header">
+    <!-- ロゴ: 実際のプロジェクトでは <img src="logo.png" alt="TechBlog Japan ロゴ">
+         のように、意味のある alt 属性をつけた画像を使います -->
+    <div class="logo" role="img" aria-label="TechBlog Japan ロゴ"></div>
+    <div>
+      <!-- <h1> - 最も重要な見出し
+           ページ内に原則1つ。そのページの主題を表します。
+           検索エンジンはこのタグの内容を特に重視します。 -->
+      <h1 class="site-title">TechBlog Japan</h1>
+      <!-- <p> - 段落（パラグラフ）
+           テキストのまとまりを表します。
+           <div> と違い「これは文章の段落です」という意味があります。 -->
+      <p class="site-description">エンジニアのための技術情報メディア</p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       <nav> - ナビゲーション領域
+       主要なナビゲーションリンクのグループを表すタグです。
+
+       【重要な効果】
+       ・スクリーンリーダーは <nav> を検出すると「ナビゲーション」
+         と読み上げ、ユーザーがメニューに直接ジャンプできます。
+       ・aria-label で「どのナビゲーションか」を補足しています。
+       ============================================================ -->
+  <nav class="site-nav" aria-label="メインナビゲーション">
+    <!-- <ul> - 順不同リスト
+         メニュー項目の並び順に意味がない場合は <ul> を使います。
+         <div> の羅列と違い「これはリストです」と伝わります。 -->
+    <ul class="nav-list">
+      <!-- <li> - リストアイテム
+           <ul> や <ol> の子要素として使います。 -->
+      <li class="nav-item"><a href="#">ホーム</a></li>
+      <li class="nav-item"><a href="#">フロントエンド</a></li>
+      <li class="nav-item"><a href="#">バックエンド</a></li>
+      <li class="nav-item"><a href="#">インフラ</a></li>
+      <li class="nav-item"><a href="#">お問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       ページ本体（メインコンテンツ + サイドバー）
+       ============================================================ -->
+  <div class="page-wrapper">
+
+    <!-- ===========================================================
+         <main> - メインコンテンツ領域
+         そのページ固有の主要コンテンツを表します。
+
+         【ルール】
+         ・ページ内に1つだけ使用する
+         ・ヘッダーやフッター、サイドバーなどの繰り返し要素は含めない
+
+         【重要な効果】
+         ・スクリーンリーダーのユーザーは <main> に直接ジャンプして
+           本文をすぐに読み始めることができます。
+         =========================================================== -->
+    <main class="main-content">
+
+      <!-- =========================================================
+           <article> - 記事（独立したコンテンツ）
+           それ単独で意味が通じる、独立したコンテンツを表します。
+           ブログ記事、ニュース記事、フォーラムの投稿などに使います。
+
+           【判断基準】
+           「この部分だけ切り出して別のページに載せても意味が通じるか？」
+           →通じるなら <article> が適切です。
+           ========================================================= -->
+      <article class="article-card">
+        <!-- <figure> - 図版
+             画像・図表・コードブロックなど、本文から参照される
+             コンテンツをグループ化するタグです。
+             <figcaption> でキャプション（説明文）をつけられます。 -->
+        <figure class="article-thumbnail">
+          <figcaption>記事のサムネイル画像</figcaption>
+          <!-- 実際のプロジェクトでは:
+               <img src="thumbnail.jpg"
+                    alt="セマンティックHTMLの概要を図解したイラスト">
+               のように記述します -->
+        </figure>
+        <div class="article-body">
+          <!-- <h2> - 2番目に重要な見出し
+               <h1>（サイトタイトル）の下位にあたる見出しです。
+               見出しレベルは h1 → h2 → h3 の順にネストするのが原則。
+               h1 の次にいきなり h4 を使ったりしないでください。 -->
+          <h2 class="article-title">セマンティックHTMLとは？初心者向け完全ガイド</h2>
+          <!-- <time> - 日時
+               日付や時刻を機械が読み取れる形式で記述するタグです。
+               datetime 属性に ISO 8601 形式で日付を指定します。
+               これにより検索エンジンが日付を正確に認識できます。 -->
+          <p class="article-meta">
+            <time datetime="2024-12-15">2024年12月15日</time> ・ <span>田中太郎</span>
+          </p>
+          <!-- <p> - 段落
+               テキストの段落を表します。
+               <div> と違い「ここからここまでが一つの段落」という
+               意味を持ちます。 -->
+          <p class="article-text">
+            セマンティック（Semantic）とは「意味のある」という意味です。
+            HTMLタグには本来それぞれ意味があり、適切なタグを使うことで
+            ブラウザ、検索エンジン、スクリーンリーダーなどがページの
+            構造を正しく理解できるようになります。
+          </p>
+          <p class="article-text">
+            しかし実際の開発現場では、見た目さえ整っていれば良いと考え、
+            すべてを &lt;div&gt; や &lt;span&gt; で書いてしまう
+            ケースが少なくありません。このような書き方では、コードの
+            可読性が下がるだけでなく、アクセシビリティやSEOにも
+            悪影響を及ぼします。
+          </p>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           <section> - セクション（テーマごとの区切り）
+           テーマや話題ごとにコンテンツをグループ化するタグです。
+
+           【<section> vs <div> の違い】
+           ・<section> は「意味のあるまとまり」に使う
+           ・<div> は「スタイリングのためだけのグループ」に使う
+           ・<section> には見出し（<h2>等）を含めるのが望ましい
+           ========================================================= -->
+      <section class="content-section">
+        <h2 class="section-title">セマンティックHTMLの3つのメリット</h2>
+        <!-- <ol> - 番号付きリスト
+             順序に意味があるリストには <ol> を使います。
+             ここでは「3つのメリット」なので <ol> が適切です。 -->
+        <ol class="section-list">
+          <li class="section-list-item">
+            <strong>1. アクセシビリティの向上:</strong>
+            スクリーンリーダーがページ構造を正しく読み取れるため、
+            視覚障害のあるユーザーもWebサイトを利用しやすくなります。
+          </li>
+          <li class="section-list-item">
+            <strong>2. SEO（検索エンジン最適化）:</strong>
+            検索エンジンがコンテンツの構造を理解しやすくなり、
+            検索結果での表示順位に好影響を与える可能性があります。
+          </li>
+          <li class="section-list-item">
+            <strong>3. コードの保守性:</strong>
+            タグ名を見ただけで「ここはナビゲーション」「ここは記事」
+            とわかるため、チーム開発や将来のメンテナンスが楽になります。
+          </li>
+        </ol>
+      </section>
+
+      <!-- もう1つのセクション -->
+      <section class="content-section">
+        <h2 class="section-title">よく使われるセマンティックタグ一覧</h2>
+        <p class="section-text">
+          以下は代表的なセマンティックHTMLタグです。
+          このファイル（良い例）では、これらのタグを適切に使用しています。
+        </p>
+        <ul class="section-list" style="margin-top: 1rem;">
+          <li class="section-list-item">&lt;header&gt; - ヘッダー領域</li>
+          <li class="section-list-item">&lt;nav&gt; - ナビゲーション</li>
+          <li class="section-list-item">&lt;main&gt; - メインコンテンツ</li>
+          <li class="section-list-item">&lt;article&gt; - 記事などの独立コンテンツ</li>
+          <li class="section-list-item">&lt;section&gt; - テーマごとの区切り</li>
+          <li class="section-list-item">&lt;aside&gt; - 補足・サイドバー</li>
+          <li class="section-list-item">&lt;footer&gt; - フッター領域</li>
+          <li class="section-list-item">&lt;h1&gt;〜&lt;h6&gt; - 見出し</li>
+          <li class="section-list-item">&lt;p&gt; - 段落</li>
+          <li class="section-list-item">&lt;ul&gt; / &lt;ol&gt; / &lt;li&gt; - リスト</li>
+          <li class="section-list-item">&lt;time&gt; - 日付・時刻</li>
+          <li class="section-list-item">&lt;figure&gt; / &lt;figcaption&gt; - 図とキャプション</li>
+        </ul>
+      </section>
+
+    </main>
+    <!-- /main -->
+
+    <!-- ===========================================================
+         <aside> - サイドバー（補足情報）
+         メインコンテンツに関連するが、独立した補足的な情報を
+         表すタグです。サイドバー、関連リンク、広告などに使います。
+
+         【重要な効果】
+         ・スクリーンリーダーは <aside> を「補足情報」として認識し、
+           ユーザーが必要に応じてスキップできるようにします。
+         =========================================================== -->
+    <aside class="sidebar">
+
+      <!-- プロフィールウィジェット -->
+      <div class="sidebar-widget">
+        <h3 class="widget-title">プロフィール</h3>
+        <div class="profile-icon" role="img" aria-label="田中太郎のプロフィール画像"></div>
+        <p class="profile-name">田中太郎</p>
+        <p class="profile-bio">
+          フロントエンドエンジニア歴5年。
+          アクセシブルなWebを目指して日々勉強中。
+        </p>
+      </div>
+
+      <!-- 関連リンクウィジェット -->
+      <nav class="sidebar-widget" aria-label="関連リンク">
+        <h3 class="widget-title">関連リンク</h3>
+        <ul class="link-list">
+          <li class="link-item"><a href="https://html.spec.whatwg.org/">HTML仕様書（WHATWG）</a></li>
+          <li class="link-item"><a href="https://developer.mozilla.org/">MDN Web Docs</a></li>
+          <li class="link-item"><a href="https://www.w3.org/WAI/">Web Accessibility Initiative</a></li>
+          <li class="link-item"><a href="https://developers.google.com/search/docs">Google SEOスターターガイド</a></li>
+        </ul>
+      </nav>
+
+      <!-- カテゴリーウィジェット -->
+      <nav class="sidebar-widget" aria-label="カテゴリー">
+        <h3 class="widget-title">カテゴリー</h3>
+        <ul class="link-list">
+          <li class="link-item"><a href="#">HTML / CSS（12）</a></li>
+          <li class="link-item"><a href="#">JavaScript（8）</a></li>
+          <li class="link-item"><a href="#">React（15）</a></li>
+          <li class="link-item"><a href="#">アクセシビリティ（6）</a></li>
+        </ul>
+      </nav>
+
+    </aside>
+    <!-- /aside -->
+
+  </div>
+  <!-- /page-wrapper -->
+
+  <!-- ============================================================
+       <footer> - フッター領域
+       ページやセクションの末尾情報を表すタグです。
+       コピーライト、連絡先、関連リンクなどを含みます。
+
+       【重要な効果】
+       ・スクリーンリーダーが「フッター」として認識し、
+         ユーザーがページ末尾の情報に直接アクセスできます。
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- フッターセクション1: サイト情報 -->
+      <div class="footer-section">
+        <h4 class="footer-heading">TechBlog Japan</h4>
+        <ul class="footer-list">
+          <li class="footer-list-item"><a href="#">サイトについて</a></li>
+          <li class="footer-list-item"><a href="#">利用規約</a></li>
+          <li class="footer-list-item"><a href="#">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+
+      <!-- フッターセクション2: コンテンツ -->
+      <div class="footer-section">
+        <h4 class="footer-heading">コンテンツ</h4>
+        <ul class="footer-list">
+          <li class="footer-list-item"><a href="#">最新記事</a></li>
+          <li class="footer-list-item"><a href="#">人気記事</a></li>
+          <li class="footer-list-item"><a href="#">カテゴリー一覧</a></li>
+        </ul>
+      </div>
+
+      <!-- フッターセクション3: SNS -->
+      <div class="footer-section">
+        <h4 class="footer-heading">SNS</h4>
+        <ul class="footer-list">
+          <li class="footer-list-item"><a href="#">Twitter / X</a></li>
+          <li class="footer-list-item"><a href="#">GitHub</a></li>
+          <li class="footer-list-item"><a href="#">Zenn</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- <small> - 細則・著作権表示
+         法的な注意書きやコピーライトを表すタグです。 -->
+    <p class="copyright">
+      <small>&copy; 2024 TechBlog Japan. All rights reserved.</small>
+    </p>
+  </footer>
+
+</body>
+</html>

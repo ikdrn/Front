@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セマンティックHTML学習 - 悪い例（divまみれ）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    ============================================================
+    index_bad.html - 悪い例（セマンティックではない HTML）
+    ============================================================
+
+    このファイルは「やってはいけない書き方」の見本です。
+
+    【問題点】
+    ・ほぼすべてのタグが <div> と <span> で構成されている
+    ・見た目は index_good.html と同じだが、HTMLの「意味」がない
+    ・スクリーンリーダー（読み上げソフト）がページ構造を把握できない
+    ・検索エンジンがコンテンツの重要度を判断しにくい
+    ・開発者がコードを読んでも構造がわかりにくい
+
+    【学習ポイント】
+    index_good.html と見比べて、どのタグが何に置き換わっているか
+    確認してみてください。
+    ============================================================
+  -->
+
+  <!-- ============================================================
+       ヘッダー領域
+       本来は <header> タグを使うべき場所です。
+       <header> を使えば「ここはページのヘッダーです」と
+       ブラウザやスクリーンリーダーに伝えることができます。
+       ============================================================ -->
+  <div class="site-header">
+    <!-- ロゴ: 本来は <img> タグに適切な alt 属性を付けるべき -->
+    <div class="logo"></div>
+    <div>
+      <!-- サイトタイトル: 本来は <h1> タグを使って
+           「これがこのページで最も重要な見出しです」と示すべき -->
+      <div class="site-title">TechBlog Japan</div>
+      <!-- 説明文: 本来は <p> タグを使って段落であることを示すべき -->
+      <div class="site-description">エンジニアのための技術情報メディア</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ナビゲーション領域
+       本来は <nav> タグを使うべき場所です。
+       <nav> を使えば「ここはナビゲーションメニューです」と
+       スクリーンリーダーが認識し、ユーザーがメニューに直接
+       ジャンプできるようになります。
+       ============================================================ -->
+  <div class="site-nav">
+    <!-- メニューリスト: 本来は <ul>（順不同リスト）と
+         <li>（リストアイテム）を使うべき -->
+    <div class="nav-list">
+      <!-- リンク: 本来は <a> タグを使うべき。
+           <span> ではクリックしてもページ遷移しません。
+           また、キーボード操作でフォーカスが当たりません。 -->
+      <div class="nav-item"><span>ホーム</span></div>
+      <div class="nav-item"><span>フロントエンド</span></div>
+      <div class="nav-item"><span>バックエンド</span></div>
+      <div class="nav-item"><span>インフラ</span></div>
+      <div class="nav-item"><span>お問い合わせ</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ページ本体（メインコンテンツ + サイドバー）
+       ============================================================ -->
+  <div class="page-wrapper">
+
+    <!-- ===========================================================
+         メインコンテンツ領域
+         本来は <main> タグを使うべき場所です。
+         <main> は「このページの主要コンテンツ」を表し、
+         ページ内に1つだけ配置するのがルールです。
+         =========================================================== -->
+    <div class="main-content">
+
+      <!-- =========================================================
+           記事ブロック
+           本来は <article> タグを使うべき場所です。
+           <article> は「独立した1つのコンテンツ」を表します。
+           ブログ記事やニュース記事などに使います。
+           ========================================================= -->
+      <div class="article-card">
+        <!-- サムネイル画像: 本来は <figure> + <img> + <figcaption>
+             を使い、画像とそのキャプションを意味的に紐づけるべき -->
+        <div class="article-thumbnail">
+          <span>記事のサムネイル画像</span>
+        </div>
+        <div class="article-body">
+          <!-- 記事タイトル: 本来は <h2> を使って
+               見出しレベルの階層構造を示すべき -->
+          <div class="article-title">セマンティックHTMLとは？初心者向け完全ガイド</div>
+          <!-- メタ情報: 本来は <time> タグを使って
+               日付を機械が読み取れる形式で記述するべき -->
+          <div class="article-meta">
+            <span>2024年12月15日</span> ・ <span>田中太郎</span>
+          </div>
+          <!-- 本文: 本来は <p> タグを使って段落を示すべき -->
+          <div class="article-text">
+            セマンティック（Semantic）とは「意味のある」という意味です。
+            HTMLタグには本来それぞれ意味があり、適切なタグを使うことで
+            ブラウザ、検索エンジン、スクリーンリーダーなどがページの
+            構造を正しく理解できるようになります。
+          </div>
+          <div class="article-text">
+            しかし実際の開発現場では、見た目さえ整っていれば良いと考え、
+            すべてを &lt;div&gt; や &lt;span&gt; で書いてしまう
+            ケースが少なくありません。このような書き方では、コードの
+            可読性が下がるだけでなく、アクセシビリティやSEOにも
+            悪影響を及ぼします。
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           補足セクション
+           本来は <section> タグを使うべき場所です。
+           <section> は「テーマでまとまった一区切り」を表します。
+           ========================================================= -->
+      <div class="content-section">
+        <!-- セクション見出し: 本来は <h2> や <h3> を使うべき -->
+        <div class="section-title">セマンティックHTMLの3つのメリット</div>
+        <!-- リスト: 本来は <ol>（番号付きリスト）や
+             <ul>（順不同リスト）を使うべき -->
+        <div class="section-list">
+          <div class="section-list-item">
+            <span style="font-weight: bold;">1. アクセシビリティの向上:</span>
+            スクリーンリーダーがページ構造を正しく読み取れるため、
+            視覚障害のあるユーザーもWebサイトを利用しやすくなります。
+          </div>
+          <div class="section-list-item">
+            <span style="font-weight: bold;">2. SEO（検索エンジン最適化）:</span>
+            検索エンジンがコンテンツの構造を理解しやすくなり、
+            検索結果での表示順位に好影響を与える可能性があります。
+          </div>
+          <div class="section-list-item">
+            <span style="font-weight: bold;">3. コードの保守性:</span>
+            タグ名を見ただけで「ここはナビゲーション」「ここは記事」
+            とわかるため、チーム開発や将来のメンテナンスが楽になります。
+          </div>
+        </div>
+      </div>
+
+      <!-- もう1つのセクション -->
+      <div class="content-section">
+        <div class="section-title">よく使われるセマンティックタグ一覧</div>
+        <div class="section-text">
+          以下は代表的なセマンティックHTMLタグです。
+          このファイル（悪い例）では、これらのタグを一切使わず、
+          すべて &lt;div&gt; と &lt;span&gt; で代用しています。
+        </div>
+        <div class="section-list" style="margin-top: 1rem;">
+          <div class="section-list-item">&lt;header&gt; - ヘッダー領域</div>
+          <div class="section-list-item">&lt;nav&gt; - ナビゲーション</div>
+          <div class="section-list-item">&lt;main&gt; - メインコンテンツ</div>
+          <div class="section-list-item">&lt;article&gt; - 記事などの独立コンテンツ</div>
+          <div class="section-list-item">&lt;section&gt; - テーマごとの区切り</div>
+          <div class="section-list-item">&lt;aside&gt; - 補足・サイドバー</div>
+          <div class="section-list-item">&lt;footer&gt; - フッター領域</div>
+          <div class="section-list-item">&lt;h1&gt;〜&lt;h6&gt; - 見出し</div>
+          <div class="section-list-item">&lt;p&gt; - 段落</div>
+          <div class="section-list-item">&lt;ul&gt; / &lt;ol&gt; / &lt;li&gt; - リスト</div>
+          <div class="section-list-item">&lt;time&gt; - 日付・時刻</div>
+          <div class="section-list-item">&lt;figure&gt; / &lt;figcaption&gt; - 図とキャプション</div>
+        </div>
+      </div>
+
+    </div>
+    <!-- /main-content -->
+
+    <!-- ===========================================================
+         サイドバー領域
+         本来は <aside> タグを使うべき場所です。
+         <aside> は「メインコンテンツの補足情報」を表します。
+         =========================================================== -->
+    <div class="sidebar">
+
+      <!-- プロフィールウィジェット -->
+      <div class="sidebar-widget">
+        <div class="widget-title">プロフィール</div>
+        <!-- アイコン: 本来は <img> + alt属性 を使うべき -->
+        <div class="profile-icon"></div>
+        <div class="profile-name">田中太郎</div>
+        <div class="profile-bio">
+          フロントエンドエンジニア歴5年。
+          アクセシブルなWebを目指して日々勉強中。
+        </div>
+      </div>
+
+      <!-- 関連リンクウィジェット -->
+      <div class="sidebar-widget">
+        <div class="widget-title">関連リンク</div>
+        <!-- リンクリスト: 本来は <ul> + <li> + <a> を使うべき -->
+        <div class="link-list">
+          <div class="link-item"><span>HTML仕様書（WHATWG）</span></div>
+          <div class="link-item"><span>MDN Web Docs</span></div>
+          <div class="link-item"><span>Web Accessibility Initiative</span></div>
+          <div class="link-item"><span>Google SEOスターターガイド</span></div>
+        </div>
+      </div>
+
+      <!-- カテゴリーウィジェット -->
+      <div class="sidebar-widget">
+        <div class="widget-title">カテゴリー</div>
+        <div class="link-list">
+          <div class="link-item"><span>HTML / CSS（12）</span></div>
+          <div class="link-item"><span>JavaScript（8）</span></div>
+          <div class="link-item"><span>React（15）</span></div>
+          <div class="link-item"><span>アクセシビリティ（6）</span></div>
+        </div>
+      </div>
+
+    </div>
+    <!-- /sidebar -->
+
+  </div>
+  <!-- /page-wrapper -->
+
+  <!-- ============================================================
+       フッター領域
+       本来は <footer> タグを使うべき場所です。
+       <footer> は「ページやセクションのフッター」を表します。
+       ============================================================ -->
+  <div class="site-footer">
+    <div class="footer-inner">
+
+      <!-- フッターセクション1: サイト情報 -->
+      <div class="footer-section">
+        <div class="footer-heading">TechBlog Japan</div>
+        <div class="footer-list">
+          <div class="footer-list-item"><span>サイトについて</span></div>
+          <div class="footer-list-item"><span>利用規約</span></div>
+          <div class="footer-list-item"><span>プライバシーポリシー</span></div>
+        </div>
+      </div>
+
+      <!-- フッターセクション2: コンテンツ -->
+      <div class="footer-section">
+        <div class="footer-heading">コンテンツ</div>
+        <div class="footer-list">
+          <div class="footer-list-item"><span>最新記事</span></div>
+          <div class="footer-list-item"><span>人気記事</span></div>
+          <div class="footer-list-item"><span>カテゴリー一覧</span></div>
+        </div>
+      </div>
+
+      <!-- フッターセクション3: SNS -->
+      <div class="footer-section">
+        <div class="footer-heading">SNS</div>
+        <div class="footer-list">
+          <div class="footer-list-item"><span>Twitter / X</span></div>
+          <div class="footer-list-item"><span>GitHub</span></div>
+          <div class="footer-list-item"><span>Zenn</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- コピーライト: 本来は <small> タグを使うのが適切 -->
+    <div class="copyright">
+      <span>&copy; 2024 TechBlog Japan. All rights reserved.</span>
+    </div>
+  </div>
+
+</body>
+</html>
